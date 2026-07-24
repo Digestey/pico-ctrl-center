@@ -1,2 +1,24 @@
 # pico-ctrl-center
-An application based around a Raspberry Pi Pico. Mostly as a hobby project, the exact functionality will be as I go.
+
+## Description
+
+An application based around a Raspberry Pi Pico. Mostly as a hobby project, the exact functionality will be as I go. 
+
+***This project is currently WIP***
+
+## Hardware requirements
+
+The firmware part of this application is expected to run on a first-gen RP Pico (RP2050).
+As a debugger a second RP Pico was used using picoprobe, but the dedicated debug device should work as well.
+
+## Roadmap
+
+[X] Create development environment
+[X] Hello World on pico
+[X] Create initial Git repository
+[ ] Set up simple serial protocol (as defined in (protocol.md)[firmware/protocol.md])
+
+## About this repository
+
+This repository uses a main branch for releases, a dev branch for merging features and seperate feature branches for each
+module of the application.
