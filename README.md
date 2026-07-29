@@ -17,8 +17,8 @@ As a debugger a second RP Pico was used using picoprobe, but the dedicated debug
 [X] Hello World on pico (24-07)
 [X] Create initial Git repository (24-07)
 [X] Create simple echo input via UART. (25-07)
-[ ] Set up simple serial protocol (as defined in (protocol.md)[firmware/protocol.md])
-
+[X] Set up simple serial protocol (as defined in (protocol.md)[firmware/protocol.md])
+[ ] Add a beeper to control using the protocol
 ## About this repository
 
 This repository uses a main branch for releases, a dev branch for merging features and seperate feature branches for each

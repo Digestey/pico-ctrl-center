@@ -37,3 +37,13 @@ LED <ON/OFF>
 Turns the onboard LED on or off
 
 ***Note: This feature will be expanded to support several LEDs***
+
+### BEEP
+
+Usage
+```
+BEEP <ON/OFF>
+BEEP <[Beep length in seconds]>
+```
+
+Plays a tone on a beeper.
