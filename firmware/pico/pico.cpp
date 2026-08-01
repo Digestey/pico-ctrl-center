@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include <ctype.h>
 #include "pico/stdlib.h"
 #include "hardware/uart.h"
@@ -21,29 +22,73 @@ void instr_ping() {
 }
 
 void instr_led(led_state state) {
-    if (state != ON || state != OFF) {
+    printf("LED received State: %d\n\r", state);
+    if (state != ON && state != OFF) {
         return;
     }
     led_set_state(PICO_DEFAULT_LED_PIN, state);
     printf("Set LED state to %s", state);
 }
 
+void do_beep(led_state state) {
+    printf("Beeper received State: %d\n\r", state);
+    if (state != ON && state != OFF) {
+        return;
+    }
+    set_beeper_state(state);
+    printf("Set Beeper state to %s", state);
+}
+
+void do_timed_beep(int dur) {
+    printf("Beeper received duration: %d\n\r", dur);
+    if(dur <= 0) {
+        return;
+    }
+    timed_beep(dur);
+}
 
 void evaluate(PICO_CMD command) {
     switch (command.instr) {
         case PING:
+            printf("Received PING instr.\n\r");
             instr_ping();
             break;
         case LED:
+            printf("Received LED instr.\n\r");
              if(strlen(command.args[0]) < 1) {
                 break;
              }
+             printf("First command argument: %d\n\r", command.args[0]);
              instr_led(string_to_led_state(command.args[0]));
              break;
+        case BUZZER:
+             printf("Received BUZZER instr.\n\r");
+             if(strlen(command.args[0]) < 1) {
+                break;
+             }
+             printf("First command argument: %d\n\r", command.args[0]);
+             if (strcmp(command.args[0], "time") == 0) {
+                if(strlen(command.args[1]) < 1 ) {
+                    break;
+                }
+                int duration = atoi(command.args[1]);
+                printf("Extracted duration: %d", duration);
+                if(duration <= 0) {
+                    printf("Invalid duration for beep.");
+                    break;
+                } else {
+                    do_timed_beep(duration);
+                }
+
+             }
+             do_beep(string_to_led_state(command.args[0]));
+             break;
         case DEFAULT:
-             break;
+            printf("Received OTHER instr.\n\r");
+            break;
         default:
-             break;
+            printf("Received INVALID instr.\n\r");
+            break;
     }
 }
 

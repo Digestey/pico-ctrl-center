@@ -5,12 +5,19 @@ pico_instruction string_to_pico_command(char cmd[]) {
     pico_instruction result = DEFAULT;
     if(strcmp("led", cmd) == 0) {
         result = LED;
+        return result;
     }
     if(strcmp("ping", cmd) == 0) {
         result = PING;
+        return result;
     }
-    return  result;
+    if(strcmp("buzzer", cmd) == 0) {
+        result = BUZZER;
+        return result;
+    }
+    return result;
 }
+
 
 PICO_CMD get_instruction_from_string(char input[]) {
     int index = 0;
@@ -41,7 +48,7 @@ PICO_CMD get_instruction_from_string(char input[]) {
         } 
     }
 
-    PICO_CMD command;
+    PICO_CMD command = {};
 
     command.instr = string_to_pico_command(tmp[0]);
 

@@ -3,7 +3,8 @@
 enum pico_instruction {
     DEFAULT,
     PING,
-    LED
+    LED,
+    BUZZER
 };
 
 typedef struct command {
