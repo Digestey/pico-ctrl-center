@@ -16,15 +16,25 @@ PING
 
 ---> PONG
 
-### PRINT
+### HELP
 
 Usage:
 
 ```
-PRINT <Message>
+HELP
 ```
 
-Prints Message to UART console
+Displays help information.
+
+### VERSION
+
+Usage:
+
+```
+VERSION
+```
+
+Displays version information.
 
 ### LED
 
@@ -43,7 +53,7 @@ Turns the onboard LED on or off
 Usage
 ```
 BEEP <ON/OFF>
-BEEP <[Beep length in seconds]>
+BEEP TIME <[Beep length in seconds]>
 ```
 
-Plays a tone on a beeper.
+Plays a tone on a beeper. Use the TIME argument to specify a length in seconds.
